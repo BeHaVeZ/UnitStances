@@ -1,0 +1,8 @@
+GameProject {
+ ID "UnitStances"
+ GUID "3C3FFBE252C18C44"
+ TITLE "Unit Stances"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
