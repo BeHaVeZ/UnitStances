@@ -43,6 +43,9 @@ modded class SCR_AICombatComponent
 
 	protected float m_fUST_NextCheck_ms;
 
+	// The behavior tree can still read the volume after its behavior has been removed.
+	protected ref UST_LauncherTargetVolume m_UST_LauncherVolume;
+
 	override void EvaluateWeaponAndTarget(out bool outWeaponEvent, out bool outSelectedTargetChanged,
 		out BaseTarget outPrevTarget, out BaseTarget outCurrentTarget,
 		out bool outRetreatTargetChanged, out bool outCompartmentChanged)
@@ -126,8 +129,8 @@ modded class SCR_AICombatComponent
 
 		group.m_fUST_NextVolley_ms = time + settings.m_fLauncherCooldown * 1000;
 
-		UST_LauncherTargetVolume volume = new UST_LauncherTargetVolume(position + Vector(0, 0.5, 0), 2);
-		SCR_AISuppressBehavior behavior = new SCR_AISuppressBehavior(m_Utility, null, volume, settings.m_fLauncherVolleyDuration, 1, SCR_AIActionBase.PRIORITY_LEVEL_PLAYER);
+		m_UST_LauncherVolume = new UST_LauncherTargetVolume(position + Vector(0, 0.5, 0), 2);
+		SCR_AISuppressBehavior behavior = new SCR_AISuppressBehavior(m_Utility, null, m_UST_LauncherVolume, settings.m_fLauncherVolleyDuration, 1, SCR_AIActionBase.PRIORITY_LEVEL_PLAYER);
 		behavior.SetPriority(UST_EXPLOSIVE_PRIORITY);
 		m_Utility.AddAction(behavior);
 		return true;
